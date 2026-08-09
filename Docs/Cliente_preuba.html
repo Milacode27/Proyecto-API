@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba API – Registro / Login</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 1.25rem; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; margin-right: 8px; padding: 10px 16px; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 12px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Cliente de prueba – API Registro / Login</h1>
+  <p>Ajusta la URL base si tu carpeta en XAMPP es distinta.</p>
+
+  <label>URL base de la API
+    <input id="base" value="http://localhost/api_auth_registro_login/api">
+  </label>
+  <label>Usuario
+    <input id="usuario" value="demo.usuario">
+  </label>
+  <label>Contraseña
+    <input id="password" type="password" value="clave123">
+  </label>
+
+  <button type="button" onclick="llamar('registro.php')">Registrar</button>
+  <button type="button" onclick="llamar('login.php')">Iniciar sesión</button>
+
+  <h2>Respuesta</h2>
+  <pre id="out">(sin pruebas aún)</pre>
+
+  <script>
+    // Cliente mínimo para probar la API sin Postman
+    async function llamar(endpoint) {
+      const base = document.getElementById('base').value.replace(/\/$/, '');
+      const body = {
+        usuario: document.getElementById('usuario').value,
+        password: document.getElementById('password').value
+      };
+      try {
+        const res = await fetch(base + '/' + endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        document.getElementById('out').textContent =
+          'HTTP ' + res.status + '\n' + JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById('out').textContent = 'Error de red: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
